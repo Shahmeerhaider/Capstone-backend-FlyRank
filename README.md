@@ -2,7 +2,7 @@
 
 A platform that lets a customer create an embeddable widget, hand out a
 single `<script>` tag, and safely accept submissions from any website on
-the public internet — validated, spam-filtered, geo-enriched, and
+the public internet validated, spam-filtered, geo-enriched, and
 dashboarded. This is a FlyRank Backend Track capstone.
 
 ## Architecture
@@ -92,7 +92,6 @@ against real SQL. Swapping which one is active is one line in
 ### With Docker (recommended)
 
 ```bash
-cp .env.example .env
 # edit .env: set a real JWT_SECRET
 docker compose up
 ```
@@ -111,7 +110,6 @@ widget, and prints its id and embed snippet.
 
 ```bash
 npm install
-cp .env.example .env
 npm start
 ```
 
