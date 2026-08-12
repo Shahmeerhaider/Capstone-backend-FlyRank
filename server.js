@@ -18,6 +18,7 @@ async function start() {
     rateLimiterOptions: { windowMs: 60000, max: 30 },
   });
 
+  
   app.listen(PORT, () => {
     const backend = process.env.DATABASE_URL ? "Postgres" : "in-memory";
     console.log(`Widget platform listening on port ${PORT} (storage: ${backend})`);
