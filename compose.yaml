@@ -1,0 +1,33 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://postgres:dev@db:5432/widgets
+      JWT_SECRET: ${JWT_SECRET}
+      BASE_URL: http://localhost:3000
+      GEO_PROVIDER_A_URL: http://ip-api.com/json
+      GEO_PROVIDER_B_URL: https://ipapi.co
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: widgets
+    ports:
+      - "5432:5432"
+    volumes:
+      - widgetdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  widgetdata:

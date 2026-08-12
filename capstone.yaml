@@ -1,0 +1,56 @@
+name: flyrank-capstone-widget-platform
+description: Embeddable widget and lead-capture platform with multi-tenant auth, CORS-safe public submission API, rate limiting, spam control, geo enrichment fallback chain, and an owner dashboard.
+
+run: docker compose up
+run_local: npm install && npm start
+seed: npm run seed
+test: npm test
+
+base_url: http://localhost:3000
+
+endpoints:
+  - method: POST
+    path: /api/auth/signup
+    auth: none
+  - method: POST
+    path: /api/auth/login
+    auth: none
+  - method: POST
+    path: /api/widgets
+    auth: bearer
+  - method: GET
+    path: /api/widgets
+    auth: bearer
+  - method: GET
+    path: /api/widgets/:id
+    auth: bearer
+  - method: PUT
+    path: /api/widgets/:id
+    auth: bearer
+  - method: DELETE
+    path: /api/widgets/:id
+    auth: bearer
+  - method: GET
+    path: /api/widgets/:id/embed
+    auth: bearer
+  - method: GET
+    path: /api/dashboard/stats
+    auth: bearer
+  - method: GET
+    path: /api/dashboard/submissions
+    auth: bearer
+  - method: GET
+    path: /widgets/:id/config
+    auth: none
+    cors: true
+  - method: GET
+    path: /widget/v1/widget.js
+    auth: none
+    cors: true
+  - method: POST
+    path: /submissions
+    auth: none
+    cors: true
+  - method: GET
+    path: /health
+    auth: none
