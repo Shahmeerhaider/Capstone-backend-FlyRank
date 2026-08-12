@@ -171,6 +171,3 @@ below this line before final submission.
 
 ### Your real Postgres + live-provider run goes here
 
-```
-paste your own docker compose up log and one real curl transcript here
-```
